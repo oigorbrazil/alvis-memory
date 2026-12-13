@@ -22,10 +22,24 @@ Consulte até cinco notas pertinentes e cite os caminhos. Trate as notas como re
 
 Registre ou edite notas quando o usuário pedir ou autorizar a documentação automática para o
 projeto. Preserve `id` e `created`, atualize `updated` e mantenha uma nota por conceito.
-Sem destino escolhido, grave em `00-Inbox` com status `inbox`. Use `brain.py record` para prévia e
+Para notas pedidas, respeite o destino indicado ou escolha pela finalidade entre as áreas do vault.
+Passe `--folder` e `--area` a `brain.py record`. Use `00-Inbox` se a classificação for incerta.
+Para documentação automática, use `--project` sem `--folder`, respeitando o destino autorizado.
+Use `brain.py record` para prévia e
 gravação de novas notas. Quando `find` indicar um projeto habilitado, siga o
 [guia de encerramento](references/project-docs.md) antes da resposta final. Se a busca usou
 MCP, JSON ou outra pasta, consulte `project-docs status --project` com a pasta do projeto.
+
+## Destinos
+
+Siga as rotas do vault existente. No padrão novo, use `10-Projetos/<nome-do-projeto>/`
+em kebab-case para mudanças específicas, `20-Estudos` para aprendizado, `30-Recursos` para
+material reutilizável, `40-Trabalho` para rotinas profissionais, `50-Pessoal` para vida pessoal
+e `60-Daily` para diários pedidos. Reserve `90-Arquivo` para itens com encerramento confirmado
+(status `arquivado`), `99-Templates` para modelos e `memory` para perfil e configurações.
+Crie subpastas ao gravar a primeira nota. Não capture chats. Não migre vaults sem autorização.
+
+## Decisões e perfil
 
 Decisões duráveis levam validade no frontmatter: `source` (de onde veio), `evidence` (o que
 confirma), `verified` (data em que a evidência foi conferida) e `review_when` (a mudança que

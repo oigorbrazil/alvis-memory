@@ -14,7 +14,12 @@ gerenciar o padrão pessoal neste vault. A configuração específica de um proj
 prioridade, inclusive quando o projeto está desativado.
 
 Use a pasta raiz do projeto. Para escolher o destino no vault, adicione `--folder` ao habilitar,
-por exemplo `--folder "30-Projetos/meu-projeto"`. O padrão é `00-Inbox`. A autorização vale
+por exemplo `--folder "10-Projetos/meu-projeto"`. Ao habilitar sem destino anterior, o padrão
+é `10-Projetos/{project}` em vaults com essa pasta raiz e `00-Inbox` nos demais.
+`project-docs enable --default --folder "10-Projetos/{project}"` usa o nome da pasta raiz
+do projeto em kebab-case. A subpasta só é criada ao gravar. Para projetos homônimos ou com
+nome de pasta diferente, defina destinos individuais com `--project` e `--folder`.
+A autorização vale
 para a pasta e suas subpastas. Um repositório Git aninhado aplica sua própria configuração ou
 o padrão pessoal. Para projetos sem Git, informe a raiz com `--project`.
 

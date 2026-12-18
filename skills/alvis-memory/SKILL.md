@@ -1,10 +1,10 @@
 ---
-name: memory-opus
+name: alvis-memory
 description: Consulte e organize notas e decisões no Second Brain. Use para criar ou conectar um vault Obsidian com MCPVault, buscar notas e registrar decisões a pedido.
 license: MIT
 ---
 
-# Memory Opus
+# Alvis Memory
 
 Use um único vault local como origem das notas. Com Python 3.9 ou superior, localize o vault
 com `python scripts/brain.py where`. Em instalações antigas, `CODING_OPUS_BRAIN` continua valendo.
@@ -25,10 +25,22 @@ projeto. Preserve `id` e `created`, atualize `updated` e mantenha uma nota por c
 Para notas pedidas, respeite o destino indicado ou escolha pela finalidade entre as áreas do vault.
 Passe `--folder` e `--area` a `brain.py record`. Use `00-Inbox` se a classificação for incerta.
 Para documentação automática, use `--project` sem `--folder`, respeitando o destino autorizado.
-Use `brain.py record` para prévia e
-gravação de novas notas. Quando `find` indicar um projeto habilitado, siga o
+Use `brain.py record --write` para criar notas. A prévia não reserva o ID. Quando `find` indicar um projeto habilitado, siga o
 [guia de encerramento](references/project-docs.md) antes da resposta final. Se a busca usou
 MCP, JSON ou outra pasta, consulte `project-docs status --project` com a pasta do projeto.
+
+## IDs únicos
+
+`record --write` e `profile set` usam o mesmo bloqueio local do vault durante a geração
+e a gravação. O arquivo vazio `.alvis-memory/ids.lock` pode permanecer após o uso.
+O sistema libera o bloqueio ao fechar o arquivo. Editores externos e outros computadores
+não participam dessa proteção. Sem o script, evite escritas simultâneas, consulte os IDs
+das notas, inclusive arquivadas, e de `memory/perfil.md`. Avance um minuto até encontrar
+um ID livre e confira novamente após salvar.
+
+`brain.py audit` ou `brain.py audit --json` agrupa IDs duplicados por valor e lista os
+caminhos sem alterar notas. A checagem de IDs abrange todo o vault mesmo com `--project`,
+que filtra apenas as decisões. Não renumere notas existentes sem autorização.
 
 ## Destinos
 

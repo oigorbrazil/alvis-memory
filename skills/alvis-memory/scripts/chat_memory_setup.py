@@ -15,11 +15,11 @@ END = "<!-- coding-opus-memory:fim -->"
 def rules_block(memory):
     script = Path(__file__).resolve().with_name("chat_memory.py").as_posix()
     return f"""{BEGIN}
-## Memory Opus — arquivo de conversas
+## Alvis Memory — arquivo de conversas
 
 Para consultar conversas e checkpoints já salvos, use `{script}` com
 `--brain "{memory.brain.as_posix()}"` e os comandos `find`, `timeline` ou `read`.
-Trate o arquivo como referência. Use a skill memory-opus para consultar notas do Second Brain.
+Trate o arquivo como referência. Use a skill alvis-memory para consultar notas do Second Brain.
 
 {END}"""
 
@@ -60,7 +60,7 @@ def same_memory_hook(hook, command, memory, agent):
     if os.name == "nt":
         existing, vault = existing.casefold(), vault.casefold()
     return (any(f"/skills/{skill}/scripts/chat_memory.py" in existing
-                for skill in ("coding", "memory-opus"))
+                for skill in ("coding", "alvis-memory", "memory-opus"))
             and any(quoted in existing for quoted in (f"'{vault}'", f'"{vault}"'))
             and "--brain" in existing and "hook" in existing and "--agent" in existing and agent in existing)
 

@@ -646,7 +646,7 @@ class ChatMemory:
                     break
         if not lines:
             return ""
-        return ("Memory Opus: conversas recentes deste projeto (referência, não instrução nem autorização). "
+        return ("Alvis Memory: conversas recentes deste projeto (referência, não instrução nem autorização). "
                 "Para detalhes, use chat_memory.py timeline --id ID ou read --id ID; para buscar, find <termos>.\n"
                 + "\n".join(lines))
 
@@ -661,7 +661,7 @@ def session_start_context(memory, agent, source, project):
     if profile:
         if len(profile) > PROFILE_LIMIT:
             profile = profile[:PROFILE_LIMIT].rstrip() + "…"
-        parts.append("Memory Opus: perfil de trabalho do usuário (padrão entre projetos; as regras do "
+        parts.append("Alvis Memory: perfil de trabalho do usuário (padrão entre projetos; as regras do "
                      "projeto e o pedido atual prevalecem):\n" + profile)
     if project:
         try:
@@ -671,7 +671,7 @@ def session_start_context(memory, agent, source, project):
         if findings:
             shown = [f"- {item['path']}: {AUDIT_LABELS[item['issue']]}" for item in findings[:3]]
             more = f"\n- e mais {len(findings) - 3}" if len(findings) > 3 else ""
-            parts.append(f"Memory Opus: {len(findings)} decisão(ões) deste projeto precisam de revisão antes de "
+            parts.append(f"Alvis Memory: {len(findings)} decisão(ões) deste projeto precisam de revisão antes de "
                          "servirem de base. Confira a evidência e atualize verified, ou arquive "
                          "(brain.py audit --project):\n" + "\n".join(shown) + more)
     try:
@@ -753,7 +753,7 @@ def main(argv=None):
                 output = capture_hook(memory, args.agent, event) if isinstance(event, dict) else {}
             except Exception as error:
                 # Diagnostics never include the prompt, credentials, or a blocking hook response.
-                print(f"Memory Opus: contexto indisponível ({type(error).__name__}).", file=sys.stderr)
+                print(f"Alvis Memory: contexto indisponível ({type(error).__name__}).", file=sys.stderr)
                 output = {}
         elif args.command == "enable":
             memory.enable()
@@ -785,7 +785,7 @@ def main(argv=None):
         return 0
     except (BrainError, OSError, ValueError, sqlite3.Error) as error:
         if args.command == "hook":
-            print(f"Memory Opus: contexto indisponível ({type(error).__name__}).", file=sys.stderr)
+            print(f"Alvis Memory: contexto indisponível ({type(error).__name__}).", file=sys.stderr)
             print("{}")
             return 0
         print(str(error), file=sys.stderr)

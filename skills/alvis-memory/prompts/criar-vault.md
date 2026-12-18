@@ -20,7 +20,7 @@ mostre o caminho e pergunte antes de sobrescrever.
    daily         | 60-Daily/     | Diário e resumos do dia solicitados
    arquivo       | 90-Arquivo/   | Projetos encerrados e notas arquivadas
    templates     | 99-Templates/ | Modelos de notas
-   memory        | memory/       | Perfil e configurações do Memory Opus
+   memory        | memory/       | Perfil e configurações do Alvis Memory
 
 2. Crie CLAUDE.md e AGENTS.md na raiz com as mesmas regras para
    Claude Code, Codex, OpenCode e outros agentes.
@@ -43,13 +43,19 @@ mostre o caminho e pergunte antes de sobrescrever.
    - Uma correção de um projeto vai em Projetos. Uma explicação da
      técnica que serve para vários projetos vai em Estudos. Um trecho
      de código pronto para reutilizar vai em Recursos.
-   - Se a documentação automática já estiver autorizada no Memory Opus,
+   - Se a documentação automática já estiver autorizada no Alvis Memory,
      registre ao concluir a tarefa apenas mudanças importantes na pasta
      configurada para o projeto. Resuma o que mudou, por quê e como
      foi verificado. Não capture conversas.
    - Antes de criar, procure uma nota sobre o mesmo conceito e contexto.
      Se existir, atualize-a. Use uma nota por conceito, arquivos em
      kebab-case sem acentos e wikilinks [[assim]] entre notas relacionadas.
+   - Para criar notas com o Alvis Memory, use brain.py record --write.
+     A prévia não reserva o ID. Para detectar duplicatas, use brain.py audit.
+   - Sem a ferramenta, confira os IDs no frontmatter das notas, inclusive
+     as arquivadas e memory/perfil.md, se existir. Comece pelo minuto atual
+     e avance um minuto até achar um ID livre. Evite gravações simultâneas
+     e confira de novo após salvar. Nunca renumere outras notas sem pedido.
    - Preserve id e created nas edições. Atualize updated.
 
    Frontmatter YAML de toda nota
